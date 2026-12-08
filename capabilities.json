@@ -1,0 +1,11 @@
+{
+  "capabilities": [
+    { "name": "semverOperators", "since": "4.1.0" },
+    { "name": "segments", "since": "4.2.0" },
+    { "name": "strategyVariants", "since": "4.3.0" },
+    { "name": "dependentFeatures", "since": "4.5.0" },
+    { "name": "deltaApi", "since": "5.2.0" },
+    { "name": "regexOperator", "since": "6.0.0" },
+    { "name": "cidrOperator", "since": "6.1.0" }
+  ]
+}
