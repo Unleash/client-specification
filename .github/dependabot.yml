@@ -1,0 +1,40 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+    versioning-strategy: increase
+    # chalk 5+ is ESM-only; index.js uses require(), so stay on 4.x
+    ignore:
+      - dependency-name: chalk
+        update-types: ["version-update:semver-major"]
+    # Major updates stay in individual PRs for review.
+    groups:
+      development:
+        dependency-type: development
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+    groups:
+      actions:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
